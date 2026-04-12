@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Wiki Clipper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="header-title">🧠 AI Wiki Clipper</div>
+  </div>
+
+  <div id="state-no-api-key" class="state-container hidden">
+    <div class="warning-icon">⚠️</div>
+    <p>Add your API key first</p>
+    <button id="btn-open-settings" class="secondary-btn">Open Settings</button>
+  </div>
+
+  <div id="state-ready" class="state-container hidden">
+    <div class="domain-text" id="ready-domain">domain.com</div>
+    <div class="title-text" id="ready-title">Title</div>
+    <button id="btn-clip" class="primary-btn">✂️ Clip & Analyze</button>
+    <div class="footer-links">
+      <a href="#" id="link-settings">⚙️ Settings</a>
+    </div>
+  </div>
+
+  <div id="state-loading" class="state-container hidden">
+    <div class="loader">⏳</div>
+    <p>Analyzing with Claude...</p>
+  </div>
+
+  <div id="state-result" class="state-container hidden">
+    <div class="result-card">
+      <p class="insight">💡 <span id="res-line1"></span></p>
+      <p class="links">🔗 <span id="res-line2"></span></p>
+      <p class="actions">📝 <span id="res-line3"></span></p>
+      <div class="tags" id="res-tags"></div>
+    </div>
+    <div class="action-buttons">
+      <button id="btn-save" class="primary-btn">💾 Save to Wiki</button>
+      <button id="btn-dismiss" class="secondary-btn">✕ Dismiss</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

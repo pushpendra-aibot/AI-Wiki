@@ -1,0 +1,10 @@
+.DS_Store
+*.mp4
+*.mp3
+# We keep AI_Wiki_Youtube_Thumbnail.png out if we want, or keep it. I'll just ignore common big files, but I'll allow the thumbnail if it's explicitly added. Let's just ignore mp4 and DS_Store
+node_modules/
+.env
+__pycache__/
+*.pyc
+.idea/
+.vscode/
