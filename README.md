@@ -1,49 +1,169 @@
-# 🧠 AI Personal Wiki & Custom Web Clipper
+<div align="center">
 
-An intelligent, self-organizing "Second Brain" designed to help you capture, connect, and categorize web content entirely in plain text.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=160&section=header&text=AI-Wiki&fontSize=48&fontColor=fff&fontAlignY=38&desc=Your%20Personal%20Second%20Brain%2C%20LLM-Powered&descAlignY=58&descSize=16&descColor=c9b8ff&animation=fadeIn" />
 
-[![Watch the Demo](https://img.youtube.com/vi/cT01fu4cGhI/maxresdefault.jpg)](https://youtu.be/cT01fu4cGhI)
+</div>
 
-*(Click the image above to watch the full walkthrough on YouTube: https://youtu.be/cT01fu4cGhI)*
+<div align="center">
 
----
+![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white)
+![GPT-4o-mini](https://img.shields.io/badge/GPT--4o--mini-412991?style=for-the-badge&logo=openai&logoColor=white)
+![Local First](https://img.shields.io/badge/Local--First-Markdown%20Native-22C55E?style=for-the-badge)
+![MV3](https://img.shields.io/badge/Manifest-V3-orange?style=for-the-badge)
 
-## 💡 Inspiration
-
-This project was heavily inspired by **Andrej Karpathy's "LLM Knowledge Base Pattern."** His core philosophy is simple yet powerful: rather than locking your personal data inside complex, proprietary databases, knowledge should be stored in plain, human-readable Markdown files. This transparent structure allows both humans and AI models to seamlessly read, write, and version-control (via Git) your data over time, treating the AI as an active collaborator instead of just a conversational bot.
-
-To operationalize this, I built a custom **Chrome Web Clipper extension** to funnel context-rich clippings straight into this markdown-native environment.
-
-## 🚀 Key Features
-
-*   **Custom Web Clipper (`ai-wiki-clipper`)**: A locally-run Chrome extension built with vanilla JS that instantly grabs context, highlights, and meta-data from any web page and formats it perfectly.
-*   **AI Markdown Generation (`ai-wiki`)**: A backend intelligence layer that auto-tags, organizes, and writes the clipped data into a neatly structured Markdown knowledge base.
-*   **Git-Backed, Future-Proof**: Because everything is Markdown, your data is 100% portable, searchable, and version-controllable. No vendor lock-in.
-
-## 📂 Project Structure
-
-This repository is split into two primary components:
-
-1.  **`ai-wiki-clipper/`**: The frontend Chrome Extension. It allows one-click saving of web context without leaving the browser tab.
-2.  **`ai-wiki/`**: The core wiki server and intelligence engine. It ingests the data from the clipper, applies LLM processing to infer tags/categories, and renders out standard `.md` files.
-3.  **Documentation**: See the `Personal_AI_Wiki_Plan.md` and `System_Design_and_Architecture.md` files for deep dives into the technical specifications and data flow.
-
-## 🛠️ How to Setup
-
-### 1. Install the Custom Web Clipper
-1. Open Google Chrome or any Chromium-based browser.
-2. Navigate to `chrome://extensions/`.
-3. Enable **Developer mode** in the top right corner.
-4. Click **Load unpacked** and select the `ai-wiki-clipper` folder from this repository.
-5. The AI Wiki Clipper icon will now appear in your browser toolbar!
-
-### 2. Coming Soon
-*(Add instructions here detailing how to boot up the python/node backend server in `ai-wiki`)*
+</div>
 
 ---
 
-### Links
-- **Video Walkthrough**: [YouTube Demo](https://youtu.be/cT01fu4cGhI)
+## What This Is
+
+Most bookmarking tools save URLs. This saves **understanding**.
+
+AI-Wiki is a local-first, markdown-native personal knowledge base with an intelligent Chrome clipper. Clip any webpage → GPT-4o-mini extracts insights, tags, and topic connections → saved as structured, queryable markdown on your own machine. No SaaS. No lock-in. Just your knowledge, organised by AI, owned by you.
+
+> Inspired by [Andrej Karpathy's LLM knowledge base pattern](https://twitter.com/karpathy) — adapted into a full production system with a browser extension frontend.
 
 ---
-*Built as part of Assignment 1. "I Built an AI That Remembers EVERYTHING For Me."*
+
+## Architecture
+
+```
+┌─────────────────────────────────┐
+│      AI Wiki Clipper            │  Chrome Extension (MV3)
+│  ┌──────────┐  ┌─────────────┐  │  • Content extraction (up to 15K chars)
+│  │ popup.js │  │background.js│  │  • GPT-4o-mini analysis (~$0.0002/clip)
+│  └──────────┘  └─────────────┘  │  • Markdown generation with frontmatter
+└──────────────┬──────────────────┘
+               │ downloads structured .md
+               ▼
+┌─────────────────────────────────┐
+│         raw/                    │  Layer 1 — Immutable Source Store
+│  article-slug.md                │  • Verbatim clipped content
+│  paper-title.md                 │  • Never edited after ingestion
+│  ...                            │
+└──────────────┬──────────────────┘
+               │ LLM ingest workflow
+               ▼
+┌─────────────────────────────────┐
+│         wiki/                   │  Layer 2 — Living Knowledge Base
+│  rag-systems.md                 │  • LLM-synthesised pages
+│  agent-architectures.md         │  • Cross-linked concepts
+│  llm-evaluation.md              │  • Tagged, versioned, queryable
+│  ...                            │
+└─────────────────────────────────┘
+               │
+               ▼
+         CLAUDE.md                   Layer 3 — LLM Configuration
+                                     • System schema for the LLM
+                                     • Ingest / query / lint workflows
+```
+
+---
+
+## Chrome Extension — AI Wiki Clipper
+
+### What It Does
+
+| Step | Action |
+|:---|:---|
+| **1. Clip** | Click the extension on any page — extracts title, URL, meta, and up to 15K chars of clean text |
+| **2. Analyse** | GPT-4o-mini identifies key insights, topic connections, tags, and a suggested filename |
+| **3. Review** | Preview the analysis in the popup before saving |
+| **4. Save** | One click generates a structured `.md` file with YAML frontmatter, downloaded to your wiki folder |
+
+### Cost
+~**$0.0002 per clip** using GPT-4o-mini. Clip 100 articles = $0.02.
+
+### Setup
+
+1. Clone the repo
+2. Go to `chrome://extensions` → Enable Developer Mode → Load Unpacked → select `ai-wiki-clipper/`
+3. Open the extension options → paste your OpenAI API key → set your save folder
+4. Start clipping
+
+---
+
+## Knowledge Base Structure
+
+```
+ai-wiki/
+├── CLAUDE.md          # LLM system schema — rules, workflows, metadata spec
+├── raw/               # Immutable clipped sources (never edited)
+│   ├── article-1.md
+│   └── paper-1.md
+└── wiki/              # LLM-synthesised knowledge pages (living documents)
+    ├── topic-1.md
+    └── topic-2.md
+```
+
+### Three Workflows
+
+```python
+workflows = {
+    "ingest" : "raw/ → LLM reads source → creates/updates wiki/ page → logs entry",
+    "query"  : "natural language question → LLM searches wiki/ → synthesises answer with citations",
+    "lint"   : "LLM sweeps wiki/ → flags stale pages, broken links, missing metadata, contradictions",
+}
+```
+
+### Metadata Schema (every wiki page)
+
+```yaml
+---
+title: "RAG Evaluation Frameworks"
+tags: [rag, evaluation, llmops, ragas]
+sources: [raw/ragas-paper.md, raw/langsmith-blog.md]
+created: 2026-05-10
+updated: 2026-05-10
+status: active   # active | stale | deprecated
+---
+```
+
+---
+
+## Sacred Rules (from CLAUDE.md)
+
+```
+raw/  is immutable — sources are never edited after ingestion.
+Pages are deprecated, not deleted — knowledge has provenance.
+Every wiki page must cite its raw/ sources.
+The LLM maintains the wiki; the human curates what gets clipped.
+```
+
+---
+
+## Stack
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Chrome MV3](https://img.shields.io/badge/Chrome%20MV3-4285F4?style=flat-square&logo=google-chrome&logoColor=white)
+![OpenAI](https://img.shields.io/badge/GPT--4o--mini-412991?style=flat-square&logo=openai&logoColor=white)
+![Markdown](https://img.shields.io/badge/Markdown%20Native-000000?style=flat-square&logo=markdown&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude%20Compatible-CC785C?style=flat-square&logo=anthropic&logoColor=white)
+
+---
+
+## Roadmap
+
+- [ ] Batch processing — clip multiple tabs at once
+- [ ] Obsidian vault integration
+- [ ] Contradiction detection across wiki pages
+- [ ] Local LLM support (Ollama) for fully offline operation
+- [ ] Query CLI — ask questions against the wiki from terminal
+
+---
+
+## Why Markdown-Native?
+
+> "Your knowledge base should outlive every tool you use to build it."
+
+Markdown files are readable by any editor, searchable by any tool, version-controllable by git, and ingestible by any LLM — today and in ten years. No proprietary format. No export problem. No vendor.
+
+---
+
+<div align="center">
+
+Built by [Pushpendra Kumar Sharma](https://github.com/pushpendra-aibot) · [LinkedIn](https://www.linkedin.com/in/pushpendra/)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=80&section=footer&animation=fadeIn" />
+
+</div>
