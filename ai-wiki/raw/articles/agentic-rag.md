@@ -2,15 +2,16 @@
 title: "AI Agents: Agentic RAG (Part-10). Discover AI agents, their design, and… | by Vipra Singh | Medium"
 source: "https://medium.com/@vipra_singh/ai-agents-agentic-rag-part-10-f1f7d6d5c8a9"
 domain: "medium.com"
-clipped: "2026-04-12"
-tags: [AI, Agentic RAG, Retrieval-Augmented Generation]
+clipped: "2026-04-17"
+tags: [AI agents, Retrieval-Augmented Generation, Agentic RAG]
+status: ingested
 ---
 
 # AI Agents: Agentic RAG (Part-10). Discover AI agents, their design, and… | by Vipra Singh | Medium
 
-> **Wiki Note:** The article introduces the concept of Agentic RAG, which integrates autonomous decision-making in retrieval-augmented generation systems, enhancing their adaptability and efficiency.
-> **Connects to:** This links to topics such as Retrieval-Augmented Generation (RAG), AI agents, and multi-agent systems.
-> **Action:** Update: rag-systems.md | Create: agentic-rag.md, ai-agents.md
+> **Wiki Note:** The article introduces the concept of Agentic RAG, a paradigm that enhances Retrieval-Augmented Generation by incorporating autonomous agents for dynamic decision-making and optimized workflows.
+> **Connects to:** This links to concepts of AI agents, Retrieval-Augmented Generation (RAG), multi-agent systems, and LLM (Large Language Model) integration.
+> **Action:** Update: rag-systems.md, ai-agents.md | Create: agentic-rag.md
 
 ---
 

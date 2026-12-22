@@ -1,8 +1,8 @@
 ---
 title: "Agentic RAG"
 type: concept
-tags: [agentic RAG, RAG, retrieval-augmented generation, multi-agent, architecture, taxonomy]
-updated: 2026-04-12
+tags: [agentic RAG, RAG, retrieval-augmented generation, multi-agent, architecture, taxonomy, LangGraph]
+updated: 2026-04-17
 sources: 1
 ---
 
@@ -155,6 +155,35 @@ Two variants:
 | Mixed query complexity, efficiency matters | Adaptive RAG |
 | Relational/graph-structured domain | Graph-Based (Agent-G / GeAR) |
 | Document-centric enterprise workflows | ADW |
+
+## Building with LangGraph
+
+The canonical implementation of Corrective Agentic RAG uses [[langgraph]] — a graph-based agent orchestration framework.
+
+**Graph structure:** `StateGraph(MessagesState)` where every node reads/writes a shared `messages` list.
+
+**Key pattern — bind tools to the LLM:**
+```python
+response_model.bind_tools([retriever_tool]).invoke(state["messages"])
+```
+The LLM decides whether to call the retriever or answer directly. LangGraph's prebuilt `tools_condition` reads the response to route accordingly.
+
+**Key pattern — structured output for grading:**
+```python
+grader_model.with_structured_output(GradeDocuments).invoke(prompt)
+```
+Forces the LLM to return a typed `binary_score: "yes" | "no"` — no free-text parsing needed.
+
+**Key pattern — conditional edges as Python functions:**
+`grade_documents` is a plain function returning a string node name (`"generate_answer"` or `"rewrite_question"`). LangGraph resolves the target node from the return value.
+
+**Self-correction loop:**
+```
+retrieve → grade_documents → rewrite_question → generate_query_or_respond → retrieve ...
+```
+Loop continues until docs are relevant or a retry cap is hit.
+
+For full node/edge/prompt detail, see [[agentic-rag]] (source page).
 
 ## Cross-Wiki Connections
 

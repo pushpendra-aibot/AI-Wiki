@@ -2,7 +2,7 @@
 title: "AI Agents: Agentic RAG (Part-10)"
 type: source
 tags: [agentic RAG, RAG, retrieval-augmented generation, multi-agent, LangGraph, taxonomy]
-updated: 2026-04-12
+updated: 2026-04-17
 sources: 1
 ---
 
@@ -46,9 +46,87 @@ All variants share a common structure:
 Naïve RAG → Advanced RAG → Modular RAG → Graph RAG → Agentic RAG.
 Each stage addresses limitations of the prior. Agentic RAG addresses: contextual integration failures, inability to do multi-step reasoning, and scalability/latency under complex queries.
 
-## Implementation Note
+## LangGraph Implementation (Full Detail)
 
-LangGraph is the recommended framework for building Agentic RAG. Key nodes: `generate_query_or_respond`, `grade_documents`, `rewrite_question`, `generate_answer`. Edges are conditional based on document grading outcomes.
+The article builds a complete Corrective Agentic RAG system using [[langgraph]]. Below is a precise record of every component.
+
+### Packages
+
+```
+pip install -U langgraph "langchain[openai]" langchain-community langchain-text-splitters
+```
+
+### Graph State
+
+`MessagesState` — a built-in LangGraph state type with a single `messages` key holding a list of chat messages. All nodes read from and write to this list.
+
+### Nodes
+
+| Node | Role | Key call |
+|---|---|---|
+| `generate_query_or_respond` | LLM decides: call retriever tool OR answer directly | `response_model.bind_tools([retriever_tool]).invoke(state["messages"])` |
+| `retrieve` | Executes the tool call; fetches documents from vector store | `ToolNode([retriever_tool])` (prebuilt) |
+| `rewrite_question` | Rewrites original query to improve next retrieval attempt | `response_model.invoke([{"role": "user", "content": REWRITE_PROMPT}])` |
+| `generate_answer` | Generates final answer from validated retrieved context | `response_model.invoke([{"role": "user", "content": GENERATE_PROMPT}])` |
+
+### Conditional Edges (Decision Points)
+
+**1. After `generate_query_or_respond`** — uses prebuilt `tools_condition`:
+- If LLM emitted `tool_calls` → go to `retrieve`
+- Otherwise → go to `END` (answer directly without retrieval)
+
+**2. After `retrieve`** — uses custom `grade_documents` function:
+- Calls `grader_model.with_structured_output(GradeDocuments)` with a binary relevance prompt
+- Returns `"generate_answer"` if score is `"yes"`
+- Returns `"rewrite_question"` if score is `"no"`
+
+### Document Grading Schema
+
+```python
+class GradeDocuments(BaseModel):
+    binary_score: str  # "yes" | "no"
+```
+
+Prompt template instructs the model to grade whether the retrieved document contains keywords or semantic meaning related to the user question.
+
+### Prompts
+
+| Prompt | Purpose |
+|---|---|
+| `GRADE_PROMPT` | Binary relevance check — retrieved doc vs. user question |
+| `REWRITE_PROMPT` | Reason about semantic intent of original question; produce improved version |
+| `GENERATE_PROMPT` | Answer from retrieved context in ≤3 sentences; say "I don't know" if context is insufficient |
+
+### Graph Assembly
+
+```
+START
+  ↓
+generate_query_or_respond ──(no tool call)──────────────────────→ END
+  ↓ (tool_calls present)
+retrieve
+  ↓
+grade_documents ──(relevant: "yes")──→ generate_answer ──→ END
+  ↓ (not relevant: "no")
+rewrite_question
+  ↓
+generate_query_or_respond   ← (loops back; no explicit retry cap in code,
+                               but article mentions cap as best practice)
+```
+
+### Infrastructure Choices
+
+- **Vector store:** `InMemoryVectorStore` (not persistent — demo only)
+- **Embeddings:** `OpenAIEmbeddings`
+- **LLM:** `openai:gpt-4.1` via `init_chat_model`, `temperature=0`
+- **Retriever tool:** `create_retriever_tool` from `langchain.tools.retriever`
+- **Document chunking:** `RecursiveCharacterTextSplitter` with `chunk_size=100`, `chunk_overlap=50` (tiktoken encoder)
+
+### Production Gaps in Demo
+
+The tutorial uses an in-memory vector store and doesn't implement explicit retry limits (though the article text recommends capping retries). For production: swap `InMemoryVectorStore` for a persistent vector DB (e.g. Chroma, Pinecone), add a retry counter to `MessagesState`, and route to `END` if retries exceed threshold.
+
+See [[langgraph]] for the framework concepts behind `StateGraph`, `ToolNode`, and `tools_condition`.
 
 ## Connections to Existing Wiki
 

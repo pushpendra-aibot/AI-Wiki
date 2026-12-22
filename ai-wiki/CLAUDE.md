@@ -24,6 +24,13 @@ Owner: Pushpendra. You source; I maintain.
   - concepts/     → Ideas, techniques, trends
   - sources/      → One page per ingested source
 
+## Batch Ingest Workflow (run when told: "Ingest pending sources" or "Ingest queue")
+1. Scan all files within `raw/` and its subdirectories.
+2. Identify files that have `status: pending` in their frontmatter.
+3. For each pending file, execute the "Ingest Workflow" defined below.
+4. After processing all pending files, generate a unified summary report detailing all created/updated pages and any contradictions found.
+5. Provide a confirmation message: "Batch ingest complete. Processed X sources."
+
 ## Ingest Workflow (run when told: "Ingest: raw/...")
 1. Read the source file fully
 2. Read wiki/index.md to understand existing coverage

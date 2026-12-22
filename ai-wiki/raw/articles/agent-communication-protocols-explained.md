@@ -1,27 +1,27 @@
 ---
-title: "Agent Communication Protocols Explained (MCP, A2A, SLIM, ACP) | by Dewasheesh Rana (MCA, PGPAIML) | Medium"
+title: "Agent Communication Protocols Explained (MCP, A2A, SLIM, ACP) | by Dewasheesh Rana | Medium"
 source: "https://medium.com/@dewasheesh.rana/agent-communication-protocols-explained-mcp-a2a-slim-acp-f5630925b1e4"
 domain: "medium.com"
-clipped: "2026-04-12"
-tags: [agent protocols, MCP, A2A, SLIM, ACP]
+clipped: "2026-04-23"
+tags: [agent protocols, AI communication, LLMs]
 ---
 
-# Agent Communication Protocols Explained (MCP, A2A, SLIM, ACP) | by Dewasheesh Rana (MCA, PGPAIML) | Medium
+# Agent Communication Protocols Explained (MCP, A2A, SLIM, ACP) | by Dewasheesh Rana | Medium
 
-> **Wiki Note:** The article clarifies the distinctions and appropriate use cases for various agent communication protocols including MCP, A2A, SLIM, and ACP.
-> **Connects to:** Agent communication, protocols, machine learning models, AI governance, decentralized systems.
+> **Wiki Note:** The article explains the differences and use cases of various agent communication protocols including MCP, A2A, SLIM, and ACP.
+> **Connects to:** Agent communication, LLMs, multi-agent systems, workflow orchestration, AI infrastructure.
 > **Action:** Update: agent-communication-protocols.md | Create: mcp.md, a2a.md, slim.md, acp.md
 
 ---
 
 Agent Communication Protocols Explained (MCP, A2A, SLIM, ACP)
-Dewasheesh Rana (MCA, PGPAIML)
+Dewasheesh Rana
 Follow
 5 min read
 ·
 Dec 30, 2025
 
-93
+95
 
 2
 
